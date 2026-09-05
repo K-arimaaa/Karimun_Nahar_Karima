@@ -361,7 +361,7 @@ export default function Hero() {
             </a>{" "}
             focused on software development, AI, and modern web technologies. Passionate about solving problems, building practical applications, and expanding technical skills through hands-on projects.
             Currently working at{" "}
-            <span className="text-primary font-medium">FlyRank AI</span> as an Frontend AI Intern and leading creative initiatives across BUP clubs.
+            <span className="text-primary font-medium">FlyRank AI</span> as a Frontend AI Intern and leading creative initiatives across BUP clubs.
           </p>
 
           <div
