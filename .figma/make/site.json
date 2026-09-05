@@ -1,0 +1,11 @@
+{
+  "title": "Karimun Nahar Karima | Portfolio",
+  "description": "Portfolio of Karimun Nahar Karima, an Information and Communication Engineering student, frontend developer and aspiring software engineer.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
