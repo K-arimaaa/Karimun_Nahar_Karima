@@ -359,10 +359,9 @@ export default function Hero() {
             >
               Bangladesh University of Professionals
             </a>{" "}
-            building at the intersection of frontend engineering and AI.
-            Currently interning at{" "}
-            <span className="text-primary font-medium">FlyRank AI</span> and
-            leading creative initiatives across BUP clubs.
+            focused on software development, AI, and modern web technologies. Passionate about solving problems, building practical applications, and expanding technical skills through hands-on projects.
+            Currently working at{" "}
+            <span className="text-primary font-medium">FlyRank AI</span> as an Frontend AI Intern and leading creative initiatives across BUP clubs.
           </p>
 
           <div
