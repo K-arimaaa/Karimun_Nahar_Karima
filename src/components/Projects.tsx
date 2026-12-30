@@ -1,4 +1,5 @@
 import { useInView } from '../hooks/useInView'
+import { githubProfile, projects } from '../data/projects'
 
 const GitHubIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -13,44 +14,11 @@ const ArrowIcon = () => (
   </svg>
 )
 
-const projects = [
-  {
-    num: '01',
-    title: 'CrisisAssist',
-    description:
-      'A web-based Disaster Recovery and Crisis Management System. Designed to coordinate emergency response, track resource allocation, and provide real-time crisis monitoring for affected regions.',
-    tags: ['HTML', 'CSS', 'Web App', 'Crisis Management'],
-    github: 'https://github.com/K-arimaaa/CrisisAssist-Disaster-Recovery-Crisis-management-System-DBMS-Project-',
-    featured: true,
-    accent: false,
-  },
-  {
-    num: '02',
-    title: 'CPU Scheduling Simulator',
-    description:
-      'A modern, responsive CPU Scheduling Simulator visualizing algorithms including FCFS, SJF, and Round Robin with real-time Gantt chart generation and process statistics.',
-    tags: ['Web', 'Algorithms', 'Simulation', 'Responsive UI'],
-    github: 'https://github.com/K-arimaaa/OSProject_CPUScheduling',
-    featured: true,
-    accent: false,
-  },
-  {
-    num: '03',
-    title: 'Audio Noise Reduction',
-    description:
-      'Audio noise reduction using an IIR Butterworth Low-Pass Filter implemented in MatLab. Demonstrates signal processing fundamentals, filter design, and frequency analysis.',
-    tags: ['MatLab', 'Signal Processing', 'IIR Filter', 'DSP'],
-    github: 'https://github.com/K-arimaaa/DSP_Project-IIR-Filter-Design-',
-    featured: false,
-    accent: true,
-  },
-]
-
 export default function Projects() {
   const { ref, inView } = useInView()
 
   return (
-    <section id="projects" className="py-24 bg-muted/30">
+    <section id="projects" className="py-24 bg-muted">
       <div className="max-w-6xl mx-auto px-6">
         <div
           ref={ref}
@@ -69,7 +37,7 @@ export default function Projects() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {projects.map((project, i) => (
               <div
-                key={project.num}
+                key={project.title}
                 className="group relative flex flex-col p-6 rounded-2xl border bg-card transition-all duration-300 hover:-translate-y-1.5 cursor-default"
                 style={{
                   borderColor: project.featured
@@ -80,12 +48,12 @@ export default function Projects() {
                     : undefined,
                   opacity: inView ? 1 : 0,
                   transform: inView ? 'translateY(0)' : 'translateY(24px)',
-                  transition: `opacity 0.6s ease ${i * 100}ms, transform 0.6s ease ${i * 100}ms, border-color 0.3s, box-shadow 0.3s, translate 0.3s`,
+                  transition: `opacity 0.6s ease ${i * 100}ms, transform 0.6s ease ${i * 100}ms, background-color 0.28s ease, border-color 0.3s, box-shadow 0.3s, translate 0.3s`,
                 }}
               >
                 {project.featured && (
                   <div className="absolute top-5 right-5">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                       featured
                     </span>
                   </div>
@@ -93,6 +61,7 @@ export default function Projects() {
 
                 {/* Number */}
                 <div
+                  aria-hidden="true"
                   className="font-display font-black text-6xl leading-none mb-4 transition-all duration-300"
                   style={{
                     color: project.featured
@@ -103,40 +72,51 @@ export default function Projects() {
                       : 'none',
                   }}
                 >
-                  {project.num}
+                  {String(i + 1).padStart(2, '0')}
                 </div>
 
                 <h3 className="font-display font-bold text-lg text-foreground mb-2.5 group-hover:text-primary transition-colors duration-300">
                   {project.title}
                 </h3>
-                <p className="text-[13px] text-muted-foreground leading-relaxed flex-1 mb-4">{project.description}</p>
+                {project.description && (
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{project.description}</p>
+                )}
 
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tags.map(tag => (
-                    <span
-                      key={tag}
-                      className={`px-2 py-0.5 rounded text-[11px] font-mono ${
-                        project.accent
-                          ? 'bg-accent/8 text-accent'
-                          : 'bg-muted text-muted-foreground'
-                      }`}
+                {project.tags?.length ? (
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {project.tags.map(tag => (
+                      <span
+                        key={tag}
+                        className={`px-2 py-0.5 rounded text-xs font-mono ${
+                          project.caseStudy
+                            ? 'bg-accent/8 text-accent-ink'
+                            : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="mt-auto flex items-center gap-4 pt-2 border-t border-border">
+                  {project.repo ? (
+                    <a
+                      href={`${githubProfile}/${project.repo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.caseStudy ? 'Read case study for' : 'View'} ${project.title} on GitHub (opens in a new tab)`}
+                      className="flex min-h-11 items-center gap-1.5 text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
                     >
-                      {tag}
+                      <GitHubIcon />
+                      {project.caseStudy ? 'Read case study' : 'View on GitHub'}
+                      <ArrowIcon />
+                    </a>
+                  ) : (
+                    <span className="flex min-h-11 items-center text-sm text-muted-foreground">
+                      No public repository linked
                     </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-4 pt-4 border-t border-border">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <GitHubIcon />
-                    View on GitHub
-                    <ArrowIcon />
-                  </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -144,13 +124,13 @@ export default function Projects() {
 
           <div className="mt-10 text-center">
             <a
-              href="https://github.com/K-arimaaa"
+              href={`${githubProfile}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <GitHubIcon />
-              See more on GitHub
+              More projects on GitHub
               <ArrowIcon />
             </a>
           </div>

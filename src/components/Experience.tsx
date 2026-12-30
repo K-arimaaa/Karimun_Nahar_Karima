@@ -69,7 +69,7 @@ const experiences: {
 
 const typeStyle = {
   work: { dot: 'bg-primary border-primary', badge: 'bg-primary/10 text-primary border-primary/20', text: 'text-primary' },
-  leadership: { dot: 'bg-accent border-accent', badge: 'bg-accent/10 text-accent border-accent/20', text: 'text-accent' },
+  leadership: { dot: 'bg-accent border-accent', badge: 'bg-accent/10 text-accent-ink border-accent/20', text: 'text-accent-ink' },
   ambassador: { dot: 'bg-primary border-primary', badge: 'bg-primary/10 text-primary border-primary/20', text: 'text-primary' },
 }
 

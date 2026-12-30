@@ -29,7 +29,7 @@ const skillGroups = [
 
 const langs = [
   { name: 'Bangla', level: 'Native', pct: 100, color: 'primary' as const },
-  { name: 'English', level: 'Fluent', pct: 100, color: 'red' as const },
+  { name: 'English', level: 'Fluent', pct: 100, color: 'primary' as const },
   { name: 'Japanese', level: 'Basic', pct: 30, color: 'accent' as const },
   { name: 'German', level: 'Basic', pct: 25, color: 'accent' as const },
 ]
@@ -38,7 +38,7 @@ export default function Skills() {
   const { ref, inView } = useInView()
 
   return (
-    <section id="skills" className="py-24 bg-muted/30">
+    <section id="skills" className="py-24 bg-muted">
       <div className="max-w-6xl mx-auto px-6">
         <div
           ref={ref}
@@ -63,7 +63,7 @@ export default function Skills() {
                   transitionDelay: `${i * 60}ms`,
                   opacity: inView ? 1 : 0,
                   transform: inView ? 'translateY(0)' : 'translateY(20px)',
-                  transition: `opacity 0.6s ease ${i * 60}ms, transform 0.6s ease ${i * 60}ms, border-color 0.3s`,
+                  transition: `opacity 0.6s ease ${i * 60}ms, transform 0.6s ease ${i * 60}ms, background-color 0.28s ease, border-color 0.3s`,
                 }}
               >
                 <div className="flex items-center gap-3 mb-4">
@@ -77,7 +77,7 @@ export default function Skills() {
                       className={`px-3 py-1.5 rounded-lg text-[13px] font-medium border cursor-default transition-all duration-200 ${
                         group.isPrimary
                           ? 'bg-primary/8 text-primary border-primary/20 hover:bg-primary/15'
-                          : 'bg-accent/8 text-accent border-accent/20 hover:bg-accent/15'
+                          : 'bg-accent/8 text-accent-ink border-accent/20 hover:bg-accent/15'
                       }`}
                     >
                       {skill}
@@ -94,7 +94,7 @@ export default function Skills() {
             style={{
               opacity: inView ? 1 : 0,
               transform: inView ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s',
+              transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s, background-color 0.28s ease, border-color 0.28s ease',
             }}
           >
             <div className="flex items-center gap-3 mb-5">
@@ -110,10 +110,10 @@ export default function Skills() {
                   </div>
                   <div className="h-1 rounded-full bg-border overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${l.color === 'primary' ? 'bg-primary' : l.color === 'red' ? 'bg-red-500' : 'bg-accent'}`}
+                      className={`h-full rounded-full ${l.color === 'primary' ? 'bg-primary' : 'bg-accent'}`}
                       style={{
                         width: inView ? `${l.pct}%` : '0%',
-                        transition: 'width 1.2s cubic-bezier(0.4,0,0.2,1) 0.4s',
+                        transition: 'width 1.2s cubic-bezier(0.4,0,0.2,1) 0.4s, background-color 0.28s ease',
                       }}
                     />
                   </div>

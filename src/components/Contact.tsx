@@ -62,7 +62,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-muted/30">
+    <section id="contact" className="py-24 bg-muted">
       <div className="max-w-6xl mx-auto px-6">
         <div
           ref={ref}
@@ -91,7 +91,7 @@ export default function Contact() {
             >
               <MailIcon />
               <span className="font-mono text-sm text-foreground flex-1 text-left truncate">{EMAIL}</span>
-              <span className={`shrink-0 transition-colors ${copied ? 'text-accent' : 'text-muted-foreground group-hover:text-primary'}`}>
+              <span className={`shrink-0 transition-colors ${copied ? 'text-accent-ink' : 'text-muted-foreground group-hover:text-primary'}`}>
                 {copied ? <CheckIcon /> : <CopyIcon />}
               </span>
             </button>
@@ -105,14 +105,7 @@ export default function Contact() {
               href="https://wa.me/8801874588383"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto mx-auto px-7 py-3.5 rounded-xl font-semibold text-sm mb-6 transition-all duration-300"
-              style={{
-                background: '#25D366',
-                color: '#fff',
-                boxShadow: '0 4px 20px rgba(37,211,102,0.35)',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 6px 28px rgba(37,211,102,0.55)')}
-              onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 20px rgba(37,211,102,0.35)')}
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto mx-auto px-7 py-3.5 rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:shadow-accent/35 font-semibold text-sm mb-6 transition-all duration-300"
             >
               <WhatsAppIcon />
               Chat on WhatsApp
@@ -156,7 +149,7 @@ export default function Contact() {
           Created by{' '}
           <span className="text-primary">Karimun Nahar Karima</span>
           {' '}·{' '}
-          <span className="text-accent">@2026</span>
+          <span className="text-accent-ink">@2026</span>
         </p>
       </div>
     </section>

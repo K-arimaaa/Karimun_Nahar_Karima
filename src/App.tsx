@@ -9,7 +9,7 @@ import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 
 export default function App() {
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(false)
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', dark)

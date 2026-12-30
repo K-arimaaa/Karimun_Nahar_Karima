@@ -1,4 +1,5 @@
 import { useInView } from "../hooks/useInView"
+import { projects } from "../data/projects"
 
 const MapPinIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -113,7 +114,7 @@ export default function About() {
                   href="https://www.facebook.com/share/1FTEHmPRYd/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent font-semibold hover:underline underline-offset-2"
+                  className="text-accent-ink font-semibold hover:underline underline-offset-2"
                 >
                   Robotics Club
                 </a>{" "}
@@ -121,7 +122,7 @@ export default function About() {
               </p>
               <p className="text-muted-foreground text-[15px] leading-relaxed">
                 Detail-oriented and self-driven, I believe{" "}
-                <span className="text-accent font-semibold">
+                <span className="text-accent-ink font-semibold">
                   good engineering is inseparable from clear communication
                 </span>
                 .
@@ -160,7 +161,7 @@ export default function About() {
                 {[
                   { value: "5.00", label: "HSC GPA" },
                   { value: "5+", label: "Club Roles" },
-                  { value: "3", label: "Projects" },
+                  { value: projects.length, label: "Projects" },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -182,8 +183,7 @@ export default function About() {
           <div>
             <div className="flex items-center gap-3 mb-7">
               <div
-                className="flex items-center justify-center w-8 h-8 rounded-lg"
-                style={{ background: "var(--pink)", color: "var(--pink-fg)" }}
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary text-secondary-foreground"
               >
                 <GraduationIcon />
               </div>
@@ -199,7 +199,7 @@ export default function About() {
                   style={{
                     opacity: inView ? 1 : 0,
                     transform: inView ? "translateY(0)" : "translateY(20px)",
-                    transition: `opacity 0.6s ease ${i * 100}ms, transform 0.6s ease ${i * 100}ms, border-color 0.3s, box-shadow 0.3s`,
+                    transition: `opacity 0.6s ease ${i * 100}ms, transform 0.6s ease ${i * 100}ms, background-color 0.28s ease, border-color 0.3s, box-shadow 0.3s`,
                     borderTopWidth: 3,
                     borderTopColor: i === 0 ? "var(--primary)" : "var(--accent)",
                   }}
@@ -222,12 +222,12 @@ export default function About() {
                       href={edu.institutionHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-sm text-accent hover:underline underline-offset-2 mt-auto"
+                      className="font-mono text-sm text-accent-ink hover:underline underline-offset-2 mt-auto"
                     >
                       {edu.institution}
                     </a>
                   ) : (
-                    <p className="font-mono text-sm text-accent mt-auto">{edu.institution}</p>
+                    <p className="font-mono text-sm text-accent-ink mt-auto">{edu.institution}</p>
                   )}
                   <p className="text-muted-foreground text-xs mt-1">{edu.detail}</p>
                 </div>

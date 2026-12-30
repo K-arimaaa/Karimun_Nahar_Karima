@@ -80,15 +80,15 @@ export default function Nav({ dark, toggleDark }: NavProps) {
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-[68px]">
         <a href="#" className="font-display font-black text-xl tracking-tighter select-none">
           <span className="text-primary">K</span>NK
-          <span className="text-accent">.</span>
+          <span className="text-accent-ink">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-4 lg:gap-8">
           {navLinks.map(link => (
             <a
               key={link.href}
               href={link.href}
-              className={`font-mono text-[13px] tracking-wide transition-all duration-200 hover:text-primary ${
+              className={`inline-flex min-h-11 items-center font-mono text-sm tracking-wide transition-all duration-200 hover:text-primary ${
                 active === link.href.slice(1)
                   ? 'text-primary'
                   : 'text-muted-foreground'
@@ -102,8 +102,9 @@ export default function Nav({ dark, toggleDark }: NavProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleDark}
-            aria-label="Toggle theme"
-            className="w-9 h-9 rounded-lg flex items-center justify-center bg-muted hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-300"
+            aria-label="Dark mode"
+            aria-pressed={dark}
+            className="size-11 rounded-lg flex items-center justify-center bg-muted hover:bg-secondary text-muted-foreground hover:text-primary transition-all duration-300"
             style={{ transition: 'background 0.3s, color 0.3s, transform 0.3s' }}
           >
             <span
@@ -119,7 +120,10 @@ export default function Nav({ dark, toggleDark }: NavProps) {
 
           <button
             onClick={() => setMobileOpen(o => !o)}
-            className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? 'mobile-navigation' : undefined}
+            className="md:hidden size-11 rounded-lg flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors"
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -127,14 +131,14 @@ export default function Nav({ dark, toggleDark }: NavProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-2xl border-b border-border py-5 px-6">
-          <div className="flex flex-col gap-5">
+        <div id="mobile-navigation" className="md:hidden bg-background/95 backdrop-blur-2xl border-b border-border py-5 px-6">
+          <div className="flex flex-col gap-1">
             {navLinks.map(link => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`font-mono text-sm transition-colors ${
+                className={`flex min-h-11 items-center font-mono text-sm transition-colors ${
                   active === link.href.slice(1)
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-primary'

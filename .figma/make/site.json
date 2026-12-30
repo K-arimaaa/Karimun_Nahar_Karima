@@ -1,8 +1,7 @@
 {
-  "title": "Karimun Nahar Karima | Portfolio",
-  "description": "Portfolio of Karimun Nahar Karima, an Information and Communication Engineering student, frontend developer and aspiring software engineer.",
+  "description": "Showcase your skills with an interactive portfolio website featuring light and dark themes, smooth transitions, and a professional design tailored for front-end developers.",
   "robots": {
-    "index": true
+    "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
