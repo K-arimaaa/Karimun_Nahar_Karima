@@ -2,7 +2,6 @@
 
 Personal portfolio website for **Karimun Nahar Karima** (Frontend AI Intern, Content Writer, and ICE Undergraduate at BUP), built with React, TypeScript, Vite, and Tailwind CSS.
 
-**Live Site:** https://k-arimaaa.github.io/Karimun_Nahar_Karima/
 
 ## Features
 
